@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --color-sidebar-bg: #15191E;
+  --color-sidebar-text: #E89528;
+  --color-sidebar-hover: #47622B;
+  --color-active-start: #556842;
+  --color-active-end: #7A9663;
+  --color-logo-bg: #70846A;
+  --color-logo-text: #0A1818;
+  
+  --color-t-sage: #80917D;
+  --color-t-olive: #728C14;
+  --color-t-forest: #2e402a;
+  --color-t-moss: #5C7962;
+  --color-t-linen: #C8C0B2;
+  --color-t-vanilla: #CED9A7;
+  --color-t-gold: #EEA83B;
+  --color-t-bronze: #CA763B;
+  --color-t-rust: #9c2f11;
+  --color-t-pale-yellow: #f1cd84;
+  --color-t-deep-red: #791424;
+  --color-t-teal: #5A979E;
+  --color-t-dark-teal: #336063;
+  --color-t-slate-blue: #4D869B;
+  --color-t-light-blue: #88BAC8;
+  --color-t-navy: #333A57;
+  --color-t-purple: #422C47;
+
+  --font-sans: "Noto Sans Thai", "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --font-tech: "Orbitron", sans-serif;
+  --font-serif: "Playfair Display", serif;
+
+  --shadow-glass: 0 8px 32px 0 rgba(10, 24, 24, 0.1);
+  --shadow-gold-glow: 0 0 15px rgba(232, 149, 40, 0.3);
+
+  --animate-spin-slow: spin 12s linear infinite;
+  --animate-slide-down: slideDown 0.3s ease-out forwards;
+
+  @keyframes slideDown {
+    0% { opacity: 0; transform: translateY(-10px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+}
+
+@layer base {
+  body {
+    background-color: #CBD6B6;
+    background-image: linear-gradient(160deg, #CBD6B6 0%, #D9D1C7 100%);
+    color: #0A1818;
+    overflow: hidden;
+    font-family: var(--font-sans);
+  }
+}
+
+@layer utilities {
+  .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+  .custom-scrollbar::-webkit-scrollbar-track { background: rgba(10, 24, 24, 0.05); }
+  .custom-scrollbar::-webkit-scrollbar-thumb { background: #80917D; border-radius: 10px; }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #47622B; }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 4px 20px rgba(10, 24, 24, 0.08);
+  }
+
+  .nav-item { position: relative; transition: all 0.3s ease; }
+  
+  .nav-item.active::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+    background-color: #E89528; 
+    border-top-right-radius: 4px; border-bottom-right-radius: 4px;
+    z-index: 10;
+  }
+}
